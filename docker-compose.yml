@@ -1,0 +1,33 @@
+# AsistanBro — local backend (ADR-007). No Redis/Nginx/Postgres.
+# Usage: cp .env.example .env  # then fill LLM keys
+#        docker compose up -d --build
+
+services:
+  api:
+    build: ./backend
+    container_name: asistanbro_api
+    ports:
+      - "8000:8000"
+    volumes:
+      # SQLite (usage.sqlite, .api_key) + Chroma via ASISTANBRO_CACHE_PATH
+      - ./backend/data:/app/data
+      - ./backend/app/config/default.json:/app/app/config/default.json:ro
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ASISTANBRO_CACHE_PATH: /app/data/semantic_cache
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    restart: unless-stopped

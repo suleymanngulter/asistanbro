@@ -1,0 +1,34 @@
+# AsistanBro Backend Requirements
+
+# Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+
+# AI Providers
+groq==0.11.0
+google-genai==0.5.0
+
+# Vector Database
+chromadb==0.5.0
+
+# ChromaDB 0.5.x is not NumPy 2 compatible (`np.float_` removed)
+numpy<2
+
+# Embeddings
+sentence-transformers==3.0.0
+
+# Configuration
+python-dotenv==1.0.1
+
+# Data Validation
+pydantic==2.9.0
+
+# HTTP Client (for testing)
+httpx==0.27.0
+
+# Testing
+pytest==8.3.0
+pytest-asyncio==0.24.0
+
+
+openai>=1.0.0

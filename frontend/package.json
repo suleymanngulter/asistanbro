@@ -1,0 +1,111 @@
+{
+  "name": "asistanbro",
+  "publisher": "asistanbro",
+  "displayName": "AsistanBro - Local AI Assistant",
+  "description": "Privacy-first, cost-optimized AI coding assistant with a local backend.",
+  "version": "0.1.0" ,
+  "icon": "assets/icon.png",
+  "homepage": "https://github.com/suleymangulter/asistanbro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/suleymangulter/asistanbro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/suleymangulter/asistanbro/issues"
+  },
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "assistant",
+    "code",
+    "groq",
+    "gemini",
+    "openrouter",
+    "cache",
+    "local",
+    "byok",
+    "privacy"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "asistanbro.ask",
+        "title": "Ask a Question"
+      },
+      {
+        "command": "asistanbro.setApiKey",
+        "title": "AsistanBro: Set API Key"
+      },
+      {
+        "command": "asistanbro.clearApiKey",
+        "title": "AsistanBro: Clear API Key"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "asistanbro.ask",
+          "group": "navigation",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AsistanBro",
+      "properties": {
+        "asistanbro.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "AsistanBro local backend URL (default: http://localhost:8000)"
+        },
+        "asistanbro.defaultProvider": {
+          "type": "string",
+          "default": "groq",
+          "enum": ["groq", "gemini", "openrouter"],
+          "description": "Default AI provider"
+        },
+        "asistanbro.defaultModel": {
+          "type": "string",
+          "default": "llama-3.3-70b-versatile",
+          "description": "Default AI model"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "ci": "npm run compile && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "axios": "^1.13.5"
+  }
+}
