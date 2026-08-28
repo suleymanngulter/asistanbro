@@ -7,8 +7,8 @@ This repository is a **monorepo**: FastAPI backend + VS Code extension.
 
 | Install | Link |
 |---------|------|
-| VS Code Marketplace | *[Coming soon]* — `https://marketplace.visualstudio.com/items?itemName=asistanbro.asistanbro` |
-| Source | [github.com/suleymangulter/asistanbro](https://github.com/suleymangulter/asistanbro) |
+| VS Code Marketplace | *[Coming soon]* — `https://marketplace.visualstudio.com/items?itemName=asistanbroapp.asistanbro` |
+| Source | [github.com/suleymanngulter/asistanbro](https://github.com/suleymanngulter/asistanbro) |
 
 Marketplace-facing install copy also lives in [`frontend/README.md`](frontend/README.md) (packaged with the extension).
 
@@ -19,7 +19,7 @@ Marketplace-facing install copy also lives in [`frontend/README.md`](frontend/RE
 ### 1. Run the local backend (Docker)
 
 ```bash
-git clone https://github.com/suleymangulter/asistanbro.git
+git clone https://github.com/suleymanngulter/asistanbro.git
 cd asistanbro
 cp .env.example .env
 # Add at least one LLM key: GROQ_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY

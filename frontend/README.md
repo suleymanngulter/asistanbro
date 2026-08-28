@@ -13,7 +13,7 @@ AsistanBro needs a lightweight local backend for routing, semantic caching, and 
 ### 1. Start the local backend
 
 ```bash
-git clone https://github.com/suleymangulter/asistanbro.git
+git clone https://github.com/suleymanngulter/asistanbro.git
 cd asistanbro
 cp .env.example .env
 # Add your LLM keys (Groq, Gemini, OpenRouter) to .env
@@ -69,4 +69,4 @@ npm run compile
 # F5 → Extension Development Host
 ```
 
-See the [repository README](https://github.com/suleymangulter/asistanbro) for backend details, ADRs, and deployment notes.
+See the [repository README](https://github.com/suleymanngulter/asistanbro) for backend details, ADRs, and deployment notes.
