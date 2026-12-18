@@ -1,4 +1,7 @@
-"""Single entry point: breaker → retry → timeout → sync provider (ADR-003)."""
+"""Single entry point: breaker → retry → timeout → sync provider (ADR-003).
+
+Supports per-provider ``timeout_seconds`` and ``retryable`` overrides.
+"""
 
 from __future__ import annotations
 
@@ -65,8 +68,16 @@ async def call_provider(
     Sync providers run via asyncio.to_thread.
     """
     breaker = get_breaker(provider.name, settings.get("breaker", {}))
-    policy = RetryPolicy(**settings.get("retry", {}))
-    timeout_seconds = float(settings.get("timeout_seconds", 30))
+    retry_cfg = dict(settings.get("retry", {}))
+    if not getattr(provider, "retryable", True):
+        retry_cfg["max_attempts"] = 1
+    policy = RetryPolicy(**retry_cfg)
+
+    raw_timeout = getattr(provider, "timeout_seconds", None)
+    if isinstance(raw_timeout, (int, float)) and not isinstance(raw_timeout, bool):
+        timeout_seconds = float(raw_timeout) + 30.0
+    else:
+        timeout_seconds = float(settings.get("timeout_seconds", 30))
 
     call: Callable[..., Any] = functools.partial(
         provider.generate_response,

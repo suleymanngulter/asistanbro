@@ -109,6 +109,34 @@
       "gemini/gemini-1.5-flash": {
         "prompt": 0.075,
         "completion": 0.30
+      },
+      "agy/gemini-4-hydrogen-medium": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "agy/gemini-4-hydrogen-high": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "agy/gemini-4-hydrogen-low": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "agy/gemini-4-neon-medium": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "agy/gemini-4-carbon-medium": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "agy/claude-sonnet-5-5-medium": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "agy/claude-opus-5-5-medium": {
+        "prompt": 0.0,
+        "completion": 0.0
       }
     }
   }

@@ -2,6 +2,7 @@
 
 from typing import Dict, Optional, Any, Type
 from .base_provider import BaseProvider
+from .agy_provider import AgyProvider
 from .groq_provider import GroqProvider
 from .gemini_provider import GeminiProvider
 from .openrouter_provider import OpenRouterProvider
@@ -11,6 +12,7 @@ class ProviderFactory:
     """Factory class for creating AI providers."""
     
     _providers: Dict[str, Type[BaseProvider]] = {
+        "agy": AgyProvider,
         "groq": GroqProvider,
         "gemini": GeminiProvider,
         "openrouter": OpenRouterProvider,
